@@ -17,11 +17,12 @@ import {
 import { WelcomeDialog } from "@/components/koth/welcome-dialog";
 import { LiveActivity } from "@/components/koth/live-activity";
 import { PositionCard } from "@/components/koth/position-card";
+import { rankBoard } from "@/lib/bottle-flip-preview";
 
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/home")({
-  head: () => ({ meta: [{ title: "KOTH — This week's challenge" }] }),
+  head: () => ({ meta: [{ title: "KOTH | Current challenge" }, { name: "description", content: "The current KOTH challenge, podium and your latest entry." }, { property: "og:title", content: "KOTH | Current challenge" }, { property: "og:description", content: "See the current challenge and top scores on KOTH." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Home,
 });
 
@@ -293,13 +294,10 @@ function TopThreePreview({
         .eq("challenge_id", challengeId)
         .eq("is_active_entry", true)
         .eq("status", "verified");
-      if (!rows) return [];
-      return rows
-        .map((r) => ({
+      return rankBoard((rows ?? []).map((r) => ({
           ...r,
           val: Number(r.admin_verified_value ?? r.self_reported_value),
-        }))
-        .sort((a, b) => b.val - a.val)
+        })), challengeId)
         .slice(0, 3);
     },
   });
@@ -322,7 +320,7 @@ function TopThreePreview({
               <li key={r.id} className="flex items-center gap-3">
                 <RankBadge rank={i + 1} size="md" />
                 <ProfileAvatar
-                  username={p?.username}
+                  username={r.id.startsWith("preview-") ? undefined : p?.username}
                   name={p?.display_name ?? p?.username ?? "?"}
                   avatarPath={p?.avatar_url}
                   size={36}

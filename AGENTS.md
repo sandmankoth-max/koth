@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep invented no-payout showcase entries in a challenge-scoped presentation module, not auth or submission records, so they cannot create accounts, notifications, or payouts.

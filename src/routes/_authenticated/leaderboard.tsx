@@ -12,9 +12,12 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/lib/auth-context";
 import { Crown, Play, Sparkles, Trophy } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { rankBoard } from "@/lib/bottle-flip-preview";
 
 export const Route = createFileRoute("/_authenticated/leaderboard")({
-  head: () => ({ meta: [{ title: "Leaderboard — KOTH" }] }),
+  head: () => ({ meta: [{ title: "Leaderboard | KOTH" }, { name: "description", content: "Bottle Flip scores and the latest KOTH challenge standings." }, { property: "og:title", content: "Leaderboard | KOTH" }, { property: "og:description", content: "See the latest KOTH challenge standings." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Leaderboard,
 });
 
@@ -39,12 +42,13 @@ function Leaderboard() {
     queryKey: ["lb-friends", user?.id],
     enabled: !!user?.id,
     queryFn: async () => {
+      if (!user) return [];
       const { data } = await supabase
         .from("friendships")
         .select("requester_id, addressee_id")
         .eq("status", "accepted")
-        .or(`requester_id.eq.${user!.id},addressee_id.eq.${user!.id}`);
-      return (data ?? []).map((f) => (f.requester_id === user!.id ? f.addressee_id : f.requester_id));
+        .or(`requester_id.eq.${user.id},addressee_id.eq.${user.id}`);
+      return (data ?? []).map((f) => (f.requester_id === user.id ? f.addressee_id : f.requester_id));
     },
   });
 
@@ -78,18 +82,17 @@ function Leaderboard() {
     queryKey: ["leaderboard", c?.id],
     enabled: !!c?.id,
     queryFn: async () => {
-      const { data } = await supabase
+      if (!c) return [];
+      const { data, error } = await supabase
         .from("submissions")
         .select(
           "id, user_id, self_reported_value, admin_verified_value, status, video_path, submitted_at, admin_color, profiles!submissions_user_id_fkey(username, display_name, avatar_url)",
         )
-        .eq("challenge_id", c!.id)
+        .eq("challenge_id", c.id)
         .eq("is_active_entry", true)
         .eq("status", "verified");
-      if (!data) return [];
-      return data
-        .map((r) => ({ ...r, val: Number(r.admin_verified_value ?? r.self_reported_value) }))
-        .sort((a, b) => b.val - a.val);
+      if (error) throw error;
+      return rankBoard((data ?? []).map((r) => ({ ...r, val: Number(r.admin_verified_value ?? r.self_reported_value) })), c.id);
     },
   });
 
@@ -102,9 +105,10 @@ function Leaderboard() {
       const allowed = new Set<string>([...(friendsQ.data ?? []), user?.id].filter(Boolean) as string[]);
       return allRows.filter((r: any) => allowed.has(r.user_id));
     }
-    return allRows.slice(0, 10);
+    return allRows;
   }, [allRows, friendsOnly, friendsQ.data, user?.id]);
-  const items: PlayerItem[] = rows.map((r: any) => ({
+  const videoRows = rows.filter((r) => !!r.video_path);
+  const items: PlayerItem[] = videoRows.map((r: any) => ({
     id: r.id,
     video_path: r.video_path,
     value: r.val,
@@ -122,7 +126,13 @@ function Leaderboard() {
   }));
 
   function openVideoAt(i: number) {
-    setPlayerIndex(i);
+    const row = rows[i];
+    if (!row) return;
+    if (!row.video_path) {
+      toast.info("No video attached to this entry.");
+      return;
+    }
+    setPlayerIndex(videoRows.findIndex((video) => video.id === row.id));
     setPlayerOpen(true);
   }
 
@@ -218,7 +228,7 @@ function Leaderboard() {
                       <Sparkles className="h-2.5 w-2.5" aria-hidden /> NEW
                     </span>
                   )}
-                  <button
+                  <Button variant="ghost"
                     onClick={() => openVideoAt(idx)}
                     className={`tap-44 ${heightCls} relative flex w-full flex-col items-center justify-between rounded-2xl border px-1.5 pb-2 pt-3 text-center shadow-lg ${tile}`}
                   >
@@ -238,7 +248,7 @@ function Leaderboard() {
                     <span className="inline-flex items-center gap-0.5 rounded-full bg-black/30 px-1.5 py-0.5 text-[9px] font-bold">
                       <Play className="h-2.5 w-2.5" fill="currentColor" aria-hidden />
                     </span>
-                  </button>
+                  </Button>
                 </div>
               );
             })}
@@ -254,7 +264,7 @@ function Leaderboard() {
                   const idx = rows.findIndex((x: any) => x.id === r.id);
                   return (
                     <li key={r.id}>
-                      <button
+                      <Button variant="ghost"
                         onClick={() => openVideoAt(idx)}
                         className="tap-44 flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted"
                       >
@@ -291,7 +301,7 @@ function Leaderboard() {
                         {r.status === "pending_review" && (
                           <span className="pill ml-1 bg-koth-pr-bg text-koth-pr-text">pending</span>
                         )}
-                      </button>
+                      </Button>
                     </li>
                   );
                 })}
