@@ -21,6 +21,7 @@ export type Database = {
           fp_hash: string
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           banned_at?: string
           banned_by?: string | null
@@ -42,6 +43,7 @@ export type Database = {
           reason: string | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           banned_at?: string
           banned_by?: string | null
@@ -68,6 +70,7 @@ export type Database = {
           reply_count: number
           tagged_user_ids: string[]
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -125,6 +128,7 @@ export type Database = {
           unit_label: string
           unit_type: Database["public"]["Enums"]["challenge_unit"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -176,6 +180,7 @@ export type Database = {
           kind: Database["public"]["Enums"]["comment_kind"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment_id: string
           created_at?: string
@@ -198,6 +203,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fp_hash: string
@@ -223,6 +229,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -249,6 +256,7 @@ export type Database = {
           requester_id: string
           status: Database["public"]["Enums"]["friendship_status"]
         }
+        ComputedFields: never
         Insert: {
           addressee_id: string
           created_at?: string
@@ -285,16 +293,17 @@ export type Database = {
           created_at: string
           dedupe_key: string | null
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           read: boolean
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dedupe_key?: string | null
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           read?: boolean
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
@@ -303,7 +312,7 @@ export type Database = {
           created_at?: string
           dedupe_key?: string | null
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           read?: boolean
           type?: Database["public"]["Enums"]["notification_type"]
           user_id?: string
@@ -336,6 +345,7 @@ export type Database = {
           suspension_reason: string | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           age_consent_ack_at?: string
           avatar_url?: string | null
@@ -380,6 +390,7 @@ export type Database = {
           updated_at: string
           webhook_url: string
         }
+        ComputedFields: never
         Insert: {
           enabled?: boolean
           id?: number
@@ -410,6 +421,7 @@ export type Database = {
             | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           challenge_id: string
           created_at?: string
@@ -470,6 +482,7 @@ export type Database = {
           video_path: string
           visibility: Database["public"]["Enums"]["submission_visibility"]
         }
+        ComputedFields: never
         Insert: {
           admin_color?: string | null
           admin_verified_value?: number | null
@@ -526,6 +539,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id: string
@@ -552,6 +566,7 @@ export type Database = {
           resolved_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -582,6 +597,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -606,6 +622,7 @@ export type Database = {
           submission_id: string
           tagged_user_ids: string[]
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -651,6 +668,7 @@ export type Database = {
           submission_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           submission_id: string
@@ -749,7 +767,7 @@ export type Database = {
         }[]
       }
       admin_list_suspended: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar_url: string
           display_name: string
@@ -798,7 +816,7 @@ export type Database = {
         }[]
       }
       get_my_profile: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           age_consent_ack_at: string
           avatar_url: string | null
@@ -839,7 +857,7 @@ export type Database = {
       is_profane: { Args: { _text: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       is_suspended: { Args: { _user_id: string }; Returns: boolean }
-      lifecycle_tick: { Args: never; Returns: Json }
+      lifecycle_tick: { Args: Record<PropertyKey, never>; Returns: Json }
       notify_rank_changes: {
         Args: { p_actor: string; p_challenge_id: string }
         Returns: undefined
