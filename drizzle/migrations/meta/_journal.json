@@ -8,6 +8,13 @@
       "when": 1797057139054,
       "tag": "0000_restrict_challenge_reads_to_signed_in_users",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797057294891,
+      "tag": "0001_store_challenge_showcase_content",
+      "breakpoints": true
     }
   ]
 }

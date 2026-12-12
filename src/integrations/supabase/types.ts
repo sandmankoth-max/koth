@@ -110,6 +110,45 @@ export type Database = {
           },
         ]
       }
+      challenge_showcase_entries: {
+        Row: {
+          challenge_id: string
+          display_name: string
+          flip_count: number
+          id: string
+          sort_order: number
+          submitted_at: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          challenge_id: string
+          display_name: string
+          flip_count: number
+          id?: string
+          sort_order: number
+          submitted_at: string
+          username: string
+        }
+        Update: {
+          challenge_id?: string
+          display_name?: string
+          flip_count?: number
+          id?: string
+          sort_order?: number
+          submitted_at?: string
+          username?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "challenge_showcase_entries_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       challenges: {
         Row: {
           created_at: string

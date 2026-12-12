@@ -15,6 +15,7 @@ import { Crown, Lock, Play, Sparkles, Trophy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { rankBoard } from "@/lib/bottle-flip-preview";
+import { loadShowcaseEntries } from "@/lib/bottle-flip-showcase";
 
 export const Route = createFileRoute("/_authenticated/leaderboard")({
   head: () => ({ meta: [{ title: "Leaderboard | KOTH" }, { name: "description", content: "Bottle Flip scores and the latest KOTH challenge standings." }, { property: "og:title", content: "Leaderboard | KOTH" }, { property: "og:description", content: "See the latest KOTH challenge standings." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -92,7 +93,7 @@ function Leaderboard() {
         .eq("is_active_entry", true)
         .eq("status", "verified");
       if (error) throw error;
-      return rankBoard((data ?? []).map((r) => ({ ...r, val: Number(r.admin_verified_value ?? r.self_reported_value) })), c.id);
+      return rankBoard((data ?? []).map((r) => ({ ...r, val: Number(r.admin_verified_value ?? r.self_reported_value) })), c.id, await loadShowcaseEntries(c.id));
     },
   });
 
