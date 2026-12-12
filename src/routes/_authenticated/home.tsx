@@ -18,7 +18,6 @@ import { WelcomeDialog } from "@/components/koth/welcome-dialog";
 import { LiveActivity } from "@/components/koth/live-activity";
 import { PositionCard } from "@/components/koth/position-card";
 import { rankBoard } from "@/lib/bottle-flip-preview";
-import { loadShowcaseEntries } from "@/lib/bottle-flip-showcase";
 
 import { toast } from "sonner";
 
@@ -298,7 +297,7 @@ function TopThreePreview({
       return rankBoard((rows ?? []).map((r) => ({
           ...r,
           val: Number(r.admin_verified_value ?? r.self_reported_value),
-        })), challengeId, await loadShowcaseEntries(challengeId))
+        })), challengeId)
         .slice(0, 3);
     },
   });

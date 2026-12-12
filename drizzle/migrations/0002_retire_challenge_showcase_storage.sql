@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.challenge_showcase_entries IS 'DEPRECATED: shared-content migration undone; showcase samples use the challenge-scoped presentation module again.';

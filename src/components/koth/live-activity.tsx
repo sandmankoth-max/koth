@@ -3,7 +3,6 @@ import { formatDistanceToNowStrict } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
 import { ProfileAvatar } from "@/components/koth/profile-avatar";
 import { showcaseActivity } from "@/lib/bottle-flip-preview";
-import { loadShowcaseEntries } from "@/lib/bottle-flip-showcase";
 import { formatValue } from "@/lib/koth-utils";
 import { Activity } from "lucide-react";
 
@@ -42,7 +41,7 @@ export function LiveActivity({ challengeId, unitType, unitLabel }: Props) {
         .neq("status", "disqualified")
         .order("submitted_at", { ascending: false })
         .limit(8);
-      return showcaseActivity(data ?? [], challengeId, await loadShowcaseEntries(challengeId));
+      return showcaseActivity(data ?? [], challengeId);
     },
   });
 

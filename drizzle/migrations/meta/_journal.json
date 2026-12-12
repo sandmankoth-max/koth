@@ -15,6 +15,13 @@
       "when": 1797057294891,
       "tag": "0001_store_challenge_showcase_content",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797057471939,
+      "tag": "0002_retire_challenge_showcase_storage",
+      "breakpoints": true
     }
   ]
 }
