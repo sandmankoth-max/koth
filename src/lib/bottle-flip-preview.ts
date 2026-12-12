@@ -3,18 +3,22 @@
 export const BOTTLE_FLIP_ID = "775d0032-c8c7-4d71-97a6-86b5bb5986c8";
 
 const entries = [
-  ["Mason Reed", "masonreed", 18, "2026-12-02T01:42:00Z"],
-  ["Alex Chen", "alexchen", 14, "2026-12-01T22:18:00Z"],
-  ["Jordan Blake", "jordanblake", 10, "2026-12-01T19:07:00Z"],
-  ["Sam Rivera", "samrivera", 9, "2026-12-01T14:36:00Z"],
-  ["Casey Brooks", "caseybrooks", 8, "2026-12-02T00:11:00Z"],
-  ["Taylor Park", "taylorpark", 6, "2026-12-01T10:54:00Z"],
-  ["Riley Hayes", "rileyhayes", 4, "2026-12-01T23:24:00Z"],
-  ["Jamie Cole", "jamiecole", 3, "2026-11-30T21:16:00Z"],
-  ["Drew Morgan", "drewmorgan", 2, "2026-12-01T17:43:00Z"],
-  ["Avery Scott", "averyscott", 2, "2026-12-01T08:29:00Z"],
-  ["Logan Ellis", "loganellis", 1, "2026-12-01T20:52:00Z"],
-  ["Quinn Davis", "quinndavis", 1, "2026-11-30T23:48:00Z"],
+  ["Mason Reed", "masonreed", 0, "2026-12-02T01:15:00Z"],
+  ["Alex Chen", "alexchen", 0, "2026-12-02T02:15:00Z"],
+  ["Jordan Blake", "jordanblake", 0, "2026-12-02T03:15:00Z"],
+  ["Sam Rivera", "samrivera", 0, "2026-12-02T04:15:00Z"],
+  ["Casey Brooks", "caseybrooks", 0, "2026-12-02T05:15:00Z"],
+  ["Taylor Park", "taylorpark", 0, "2026-12-02T06:15:00Z"],
+  ["Riley Hayes", "rileyhayes", 0, "2026-12-02T07:15:00Z"],
+  ["Jamie Cole", "jamiecole", 0, "2026-12-02T08:15:00Z"],
+  ["Drew Morgan", "drewmorgan", 0, "2026-12-02T09:15:00Z"],
+  ["Avery Scott", "averyscott", 0, "2026-12-02T10:15:00Z"],
+  ["Logan Ellis", "loganellis", 0, "2026-12-02T11:15:00Z"],
+  ["Quinn Davis", "quinndavis", 0, "2026-12-02T12:15:00Z"],
+  ["Cameron Lee", "cameronlee", 0, "2026-12-02T13:15:00Z"],
+  ["Parker Lane", "parkerlane", 0, "2026-12-02T14:15:00Z"],
+  ["Reese Carter", "reesecarter", 0, "2026-12-02T15:15:00Z"],
+
 ] as const;
 
 export function previewEntries(challengeId: string) {
@@ -34,5 +38,5 @@ export function previewEntries(challengeId: string) {
 }
 
 export function rankBoard<T extends { val: number }>(real: T[], challengeId: string) {
-  return [...real, ...previewEntries(challengeId)].sort((a, b) => b.val - a.val);
+  return [...[...real].sort((a, b) => b.val - a.val), ...previewEntries(challengeId)];
 }

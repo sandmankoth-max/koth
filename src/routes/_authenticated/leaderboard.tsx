@@ -11,7 +11,7 @@ import { TikTokPlayer, type PlayerItem } from "@/components/koth/tiktok-player";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/lib/auth-context";
-import { Crown, Play, Sparkles, Trophy } from "lucide-react";
+import { Crown, Lock, Play, Sparkles, Trophy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { rankBoard } from "@/lib/bottle-flip-preview";
@@ -297,7 +297,11 @@ function Leaderboard() {
                             </div>
                           )}
                         </div>
-                        <Play className="ml-1 h-4 w-4 text-muted-foreground" aria-hidden />
+                        {r.video_path ? (
+                          <Play className="ml-1 h-4 w-4 text-muted-foreground" aria-hidden />
+                        ) : (
+                          <Lock className="ml-1 h-4 w-4 text-muted-foreground" aria-label="Video unavailable" />
+                        )}
                         {r.status === "pending_review" && (
                           <span className="pill ml-1 bg-koth-pr-bg text-koth-pr-text">pending</span>
                         )}
