@@ -14,3 +14,7 @@
 # Activity polish
 - [x] Use short casual sample names, consistent avatar spacing, and varied recent sample dates.
 - [x] Recheck activity and board appearance.
+
+# Sample scores
+- [x] Give sample entries varied positive flip counts while retaining bottom-only positions and unavailable videos.
+- [x] Verify scores in the board and activity feed.

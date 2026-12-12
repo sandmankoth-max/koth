@@ -18,6 +18,14 @@ describe("no-payout Bottle Flip showcase", () => {
   test("no invented entry has a playable video", () => {
     assert.equal(previewEntries(BOTTLE_FLIP_ID).every((row) => row.video_path === ""), true);
   });
+  test("sample scores are varied positive whole flip counts and never outrank real entries", () => {
+    const samples = previewEntries(BOTTLE_FLIP_ID);
+    assert.ok(samples.every((row) => Number.isInteger(row.val) && row.val > 0));
+    assert.ok(new Set(samples.map((row) => row.val)).size > 1);
+    const ranked = rankBoard([{ id: "real-lowest", val: 1 }], BOTTLE_FLIP_ID);
+    assert.equal(ranked[0]?.id, "real-lowest");
+    assert.deepEqual(ranked.slice(1), samples);
+  });
   test("sample dates are varied, recent, and never in the future", () => {
     const now = Date.parse("2026-12-12T06:24:00Z");
     const rows = previewEntries(BOTTLE_FLIP_ID);
