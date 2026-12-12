@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797057139054,
+      "tag": "0000_restrict_challenge_reads_to_signed_in_users",
+      "breakpoints": true
+    }
+  ]
+}
