@@ -3,22 +3,21 @@
 export const BOTTLE_FLIP_ID = "775d0032-c8c7-4d71-97a6-86b5bb5986c8";
 
 const entries = [
-  ["Mason Reed", "masonreed", 0, "2026-12-02T01:15:00Z"],
-  ["Alex Chen", "alexchen", 0, "2026-12-02T02:15:00Z"],
-  ["Jordan Blake", "jordanblake", 0, "2026-12-02T03:15:00Z"],
-  ["Sam Rivera", "samrivera", 0, "2026-12-02T04:15:00Z"],
-  ["Casey Brooks", "caseybrooks", 0, "2026-12-02T05:15:00Z"],
-  ["Taylor Park", "taylorpark", 0, "2026-12-02T06:15:00Z"],
-  ["Riley Hayes", "rileyhayes", 0, "2026-12-02T07:15:00Z"],
-  ["Jamie Cole", "jamiecole", 0, "2026-12-02T08:15:00Z"],
-  ["Drew Morgan", "drewmorgan", 0, "2026-12-02T09:15:00Z"],
-  ["Avery Scott", "averyscott", 0, "2026-12-02T10:15:00Z"],
-  ["Logan Ellis", "loganellis", 0, "2026-12-02T11:15:00Z"],
-  ["Quinn Davis", "quinndavis", 0, "2026-12-02T12:15:00Z"],
-  ["Cameron Lee", "cameronlee", 0, "2026-12-02T13:15:00Z"],
-  ["Parker Lane", "parkerlane", 0, "2026-12-02T14:15:00Z"],
-  ["Reese Carter", "reesecarter", 0, "2026-12-02T15:15:00Z"],
-
+  ["ahen2", "ahen2", 0, "2026-12-12T05:24:00Z"],
+  ["sammy", "sammy", 0, "2026-12-12T02:22:00Z"],
+  ["rj7", "rj7", 0, "2026-12-11T21:20:00Z"],
+  ["niko", "niko", 0, "2026-12-11T14:18:00Z"],
+  ["j4x", "j4x", 0, "2026-12-11T07:16:00Z"],
+  ["tomo", "tomo", 0, "2026-12-10T23:14:00Z"],
+  ["eli8", "eli8", 0, "2026-12-10T11:12:00Z"],
+  ["zay", "zay", 0, "2026-12-10T00:10:00Z"],
+  ["milo3", "milo3", 0, "2026-12-09T11:08:00Z"],
+  ["kc11", "kc11", 0, "2026-12-08T23:06:00Z"],
+  ["lex", "lex", 0, "2026-12-08T10:04:00Z"],
+  ["bryce2", "bryce2", 0, "2026-12-07T20:02:00Z"],
+  ["qwin", "qwin", 0, "2026-12-07T05:00:00Z"],
+  ["drew9", "drew9", 0, "2026-12-06T12:58:00Z"],
+  ["jj23", "jj23", 0, "2026-12-05T20:56:00Z"],
 ] as const;
 
 export function previewEntries(challengeId: string) {
@@ -39,4 +38,17 @@ export function previewEntries(challengeId: string) {
 
 export function rankBoard<T extends { val: number }>(real: T[], challengeId: string) {
   return [...[...real].sort((a, b) => b.val - a.val), ...previewEntries(challengeId)];
+}
+
+// Presentation only: spread the same showcase names between real activity rows.
+export function showcaseActivity<T>(real: T[], challengeId: string) {
+  const samples = previewEntries(challengeId);
+  const mixed: Array<T | (typeof samples)[number]> = [];
+  for (let slot = 0; slot <= real.length; slot++) {
+    const start = Math.floor(slot * samples.length / (real.length + 1));
+    const end = Math.floor((slot + 1) * samples.length / (real.length + 1));
+    mixed.push(...samples.slice(start, end));
+    if (slot < real.length) mixed.push(real[slot]!);
+  }
+  return mixed;
 }

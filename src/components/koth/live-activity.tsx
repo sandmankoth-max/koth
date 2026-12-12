@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { formatDistanceToNowStrict } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
 import { ProfileAvatar } from "@/components/koth/profile-avatar";
+import { showcaseActivity } from "@/lib/bottle-flip-preview";
 import { formatValue } from "@/lib/koth-utils";
 import { Activity } from "lucide-react";
 
@@ -40,7 +41,7 @@ export function LiveActivity({ challengeId, unitType, unitLabel }: Props) {
         .neq("status", "disqualified")
         .order("submitted_at", { ascending: false })
         .limit(8);
-      return data ?? [];
+      return showcaseActivity(data ?? [], challengeId);
     },
   });
 
@@ -70,12 +71,14 @@ export function LiveActivity({ challengeId, unitType, unitLabel }: Props) {
             const verified = s.status === "verified";
             return (
               <li key={s.id} className="flex items-center gap-3 py-2">
-                <ProfileAvatar
-                  username={p?.username}
+                <div className="h-11 w-11 shrink-0">
+                  <ProfileAvatar
+                  username={s.id.startsWith("preview-") ? null : p?.username}
                   name={p?.display_name ?? p?.username ?? "?"}
                   avatarPath={p?.avatar_url}
                   size={32}
-                />
+                  />
+                </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm text-foreground">
                     <span className="font-semibold">{p?.display_name ?? p?.username ?? "user"}</span>
